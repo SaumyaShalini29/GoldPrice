@@ -15,7 +15,10 @@ model = load("gold_price_model.joblib")
 # Load historical data (CLOUD SAFE)
 # -----------------------------
 zip_path = "Gold_Price.zip"
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2984d53373e4b9662db7b2220330cfc6dcd6375b
 with zipfile.ZipFile(zip_path, 'r') as zip_ref:
     with zip_ref.open('gld_price_data.csv') as file:
         gold_data = pd.read_csv(file)
@@ -45,7 +48,10 @@ def add_bg_image(image_file):
         unsafe_allow_html=True
     )
 
+<<<<<<< HEAD
 # ✅ Just filename — NOT C:\Users\...
+=======
+>>>>>>> 2984d53373e4b9662db7b2220330cfc6dcd6375b
 add_bg_image("goldpic.jpg")
 
 # -----------------------------
