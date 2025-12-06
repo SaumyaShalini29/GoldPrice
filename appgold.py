@@ -8,12 +8,12 @@ import base64
 # -----------------------------
 # Load trained model
 # -----------------------------
-model = load(r"C:\Users\saumya\gold_price_model.joblib")
+model = load("gold_price_model.joblib")
 
 # -----------------------------
 # Load historical data
 # -----------------------------
-zip_path = r"C:\Users\saumya\Downloads\Gold_Price.zip"
+zip_path = "Gold_Price.zip"
 with zipfile.ZipFile(zip_path, 'r') as zip_ref:
     with zip_ref.open('gld_price_data.csv') as file:
         gold_data = pd.read_csv(file)
@@ -43,7 +43,7 @@ def add_bg_image(image_file):
         unsafe_allow_html=True
     )
 
-add_bg_image(r"C:\Users\saumya\Downloads\goldpic.jpg")
+add_bg_image("goldpic.jpg")
 
 # -----------------------------
 # User Inputs
