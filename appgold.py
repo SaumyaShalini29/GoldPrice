@@ -4,16 +4,18 @@ import pandas as pd
 from joblib import load
 import zipfile
 import base64
+import os
 
 # -----------------------------
-# Load trained model
+# Load trained model (CLOUD SAFE)
 # -----------------------------
-model = load(r"C:\Users\saumya\gold_price_model.joblib")
+model = load("gold_price_model.joblib")
 
 # -----------------------------
-# Load historical data
+# Load historical data (CLOUD SAFE)
 # -----------------------------
-zip_path = r"C:\Users\saumya\Downloads\Gold_Price.zip"
+zip_path = "Gold_Price.zip"
+
 with zipfile.ZipFile(zip_path, 'r') as zip_ref:
     with zip_ref.open('gld_price_data.csv') as file:
         gold_data = pd.read_csv(file)
@@ -25,7 +27,7 @@ st.set_page_config(page_title="Gold Price Predictor with Dynamic AI & Trend")
 st.title("💰 Gold Price Prediction with Dynamic AI Explanation & Trend Forecast")
 
 # -----------------------------
-# Add background image
+# ✅ Add background image (CLOUD SAFE)
 # -----------------------------
 def add_bg_image(image_file):
     with open(image_file, "rb") as img:
@@ -43,7 +45,8 @@ def add_bg_image(image_file):
         unsafe_allow_html=True
     )
 
-add_bg_image(r"C:\Users\saumya\Downloads\goldpic.jpg")
+# ✅ Just filename — NOT C:\Users\...
+add_bg_image("goldpic.jpg")
 
 # -----------------------------
 # User Inputs
@@ -61,9 +64,7 @@ if st.button("🔮 Predict Gold Price"):
 
     st.success(f"✅ Predicted Gold Price: {prediction[0]:.2f}")
 
-    # ============================
-    # ✅ ✅ DYNAMIC AI EXPLANATION
-    # ============================
+    # ✅ DYNAMIC AI EXPLANATION
     if hasattr(model, "feature_importances_"):
         global_importance = model.feature_importances_
 
@@ -75,16 +76,11 @@ if st.button("🔮 Predict Gold Price"):
 
         st.subheader("🤖 Dynamic AI Explanation (Input-Dependent)")
 
-        txt_explanation = ""
         for feature, impact in explanation_data:
             percent = round(impact * 100, 2)
-            line = f"{feature} contributes {percent}% to this prediction"
-            txt_explanation += line + "\n"
-            st.write("🔹", line)
+            st.write(f"🔹 {feature} contributes {percent}% to this prediction")
 
         top_feature = explanation_data[0][0]
-        main_line = f"Main driver of this prediction is {top_feature}"
-        st.success("✅ " + main_line)
-        txt_explanation += main_line + "\n"
+        st.success(f"✅ Main driver of this prediction is {top_feature}")
 
 st.info("⚠️ This application is for educational purposes only and not for live trading.")
